@@ -1,5 +1,5 @@
-import { Outlet } from "react-router"
-import { LoginPage } from "../pages/LoginPage"
+import { Outlet } from "react-router";
+import { LoginPage } from "../pages/LoginPage";
 
 export const AuthLayout = () => {
   return (
@@ -9,5 +9,5 @@ export const AuthLayout = () => {
         <Outlet />
       </div>
     </div>
-  )
-}
+  );
+};

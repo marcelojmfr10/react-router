@@ -1,7 +1,6 @@
-
 export const NoContactSelected = () => {
   return (
-     <div className="flex-1 flex flex-col items-center justify-center p-8 text-center">
+    <div className="flex-1 flex flex-col items-center justify-center p-8 text-center">
       <div className="w-16 h-16 rounded-full bg-muted/20 flex items-center justify-center mb-4">
         <svg
           className="w-8 h-8 text-muted-foreground"
@@ -26,5 +25,5 @@ export const NoContactSelected = () => {
         chatear
       </p>
     </div>
-  )
-}
+  );
+};

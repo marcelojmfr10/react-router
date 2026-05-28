@@ -1,44 +1,53 @@
-import { FormEvent, useState } from "react"
-import { useParams } from "react-router"
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { Button } from "@/components/ui/button"
-import { Textarea } from "@/components/ui/textarea"
-import { ScrollArea } from "@/components/ui/scroll-area"
-import { Copy, Download, ThumbsUp, ThumbsDown, Send, MessageSquare } from "lucide-react"
-import { getClientMessages, sendMessage } from "@/fake/fake-data"
-import { Message } from "../interfaces/chat.interface"
+import { FormEvent, useState } from "react";
+import { useParams } from "react-router";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import {
+  Copy,
+  Download,
+  ThumbsUp,
+  ThumbsDown,
+  Send,
+  MessageSquare,
+} from "lucide-react";
+import { getClientMessages, sendMessage } from "@/fake/fake-data";
+import { Message } from "../interfaces/chat.interface";
 
 export default function ChatPage() {
-
   const { clientId } = useParams();
   const queryClient = useQueryClient();
 
   const [input, setInput] = useState("");
 
   const { data: messages = [], isLoading } = useQuery({
-    queryKey: ['messages', clientId],
-    queryFn: () => getClientMessages(clientId ?? ''),
+    queryKey: ["messages", clientId],
+    queryFn: () => getClientMessages(clientId ?? ""),
   });
 
   const { mutate: sendMessageMutation } = useMutation({
     mutationFn: sendMessage,
     onSuccess: (newMessage) => {
-      queryClient.setQueryData(['messages', clientId], (oldMessages: Message[]) => [...oldMessages, newMessage]);
-    }
-  })
+      queryClient.setQueryData(
+        ["messages", clientId],
+        (oldMessages: Message[]) => [...oldMessages, newMessage],
+      );
+    },
+  });
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     sendMessageMutation({
       content: input,
-      clientId: clientId ?? '',
+      clientId: clientId ?? "",
       createdAt: new Date(),
-      sender: 'agent',
+      sender: "agent",
     });
 
-    setInput('');
-  }
+    setInput("");
+  };
 
   if (isLoading) {
     return (
@@ -71,10 +80,14 @@ export default function ChatPage() {
                   <div className="space-y-2">
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-medium">NexTalk</span>
-                      <span className="text-sm text-muted-foreground">{message.createdAt.toLocaleDateString()}</span>
+                      <span className="text-sm text-muted-foreground">
+                        {message.createdAt.toLocaleDateString()}
+                      </span>
                     </div>
                     <div className="p-3 bg-muted/50 rounded-lg">
-                      <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+                      <p className="text-sm whitespace-pre-wrap">
+                        {message.content}
+                      </p>
                     </div>
                     <div className="flex items-center gap-2">
                       <Button variant="ghost" size="icon" className="h-8 w-8">
@@ -97,10 +110,14 @@ export default function ChatPage() {
                 <div className="flex flex-col items-end">
                   <div className="text-right mb-1">
                     <span className="text-sm font-medium mr-2">G5</span>
-                    <span className="text-sm text-muted-foreground">{message.createdAt.toLocaleDateString()}</span>
+                    <span className="text-sm text-muted-foreground">
+                      {message.createdAt.toLocaleDateString()}
+                    </span>
                   </div>
                   <div className="bg-black text-white p-3 rounded-lg max-w-[80%]">
-                    <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+                    <p className="text-sm whitespace-pre-wrap">
+                      {message.content}
+                    </p>
                   </div>
                 </div>
               )}
@@ -126,6 +143,5 @@ export default function ChatPage() {
         </form>
       </div>
     </div>
-  )
+  );
 }
-

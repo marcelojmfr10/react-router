@@ -1,4 +1,3 @@
-
 export const ContactInfoSkeleton = () => {
   return (
     <div className="p-4">
@@ -54,5 +53,5 @@ export const ContactInfoSkeleton = () => {
         <div className="h-8 w-full bg-muted animate-pulse rounded" />
       </div>
     </div>
-  )
-}
+  );
+};

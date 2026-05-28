@@ -1,8 +1,8 @@
 export enum Plan {
-  BASIC = 'basic',
-  PRO = 'pro',
-  PREMIUM = 'premium',
-  ENTERPRISE = 'enterprise',
+  BASIC = "basic",
+  PRO = "pro",
+  PREMIUM = "premium",
+  ENTERPRISE = "enterprise",
 }
 
 export interface Client {
@@ -20,6 +20,6 @@ export interface Message {
   clientId: string;
   content: string;
   createdAt: Date;
-  sender: 'agent' | 'client';
-  like: 'liked' | 'disliked' | 'neutral';
+  sender: "agent" | "client";
+  like: "liked" | "disliked" | "neutral";
 }
